@@ -1,0 +1,281 @@
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", sans-serif;
+  background-color: #F8FAFC;
+  color: #1F1F2E;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/*모든 공통 화면*/
+header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
+    padding: 20px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0;
+    background-image: url(../img/cheeseburger.png);
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: 28px;
+    padding-left: 36px;
+}
+
+
+nav ul {
+    display: flex;
+    gap: 32px;
+}
+
+nav a {
+    font-size: 16px;
+    font-weight: 500;
+    color: #64748B;
+}
+
+nav a:hover {
+    color: #1F1F2E;
+}
+
+main {
+    padding: 48px 80px;
+}
+
+main h2 {
+    font-size: 32px;
+    font-weight: 900;
+    margin: 0 0 8px;
+}
+
+.description {
+    font-size: 16px;
+    color: #64748B;
+    margin: 0 0 24px;
+}
+/*메인페이지*/
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4,300px);
+    gap: 24px;
+}
+
+.menu-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    padding: 16px;
+    position: relative;
+}
+
+
+.image {
+    background-color: #FEF3C7;
+    margin: 0 0 12px;
+    height: 180px;
+    background-image: url(../img/cheeseburger.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 72px;
+}
+
+.menu-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #7C3AED;
+    margin: 0;
+}
+
+/*더블 비프버거 카드*/
+.menu-card:nth-child(2) .image {
+    background-color: #FEE2E2;
+    background-image: url(../img/double_beef.png);
+}
+/*베이컨 버거 카드*/
+.menu-card:nth-child(3) .image {
+    background-color: #FCE7F3;
+    background-image: url(../img/bacon.png);
+}
+/*크리스피 치킨버거 카드*/
+.menu-card:nth-child(4) .image {
+    background-color: #E0F2FE;
+    background-image: url(../img/chicken.png); 
+}
+/*아보카도 버거 카드*/
+.menu-card:nth-child(5) .image {
+    background-color: #ECFDF5;
+    background-image: url(../img/avocado.png);
+}
+
+.menu-card:hover {
+    border: 1px solid #7C3AED;
+}
+
+.badge {
+    position: absolute;
+    top: -8px;
+    left: -8px;
+    width: 34px;
+    height: 34px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+}
+.badge.best {
+    background-color: #dc2626;
+}
+.badge.new {
+    background-color: #7c3aed;
+}
+/*주문 상세*/
+.detail {
+    display: grid;
+    grid-template-columns: 640px 1fr;
+    grid-template-areas: 
+    "back back"
+    "photo info";
+    gap: 24px 48px;
+}
+.back {
+    font-size: 16px;
+    font-weight: 700;
+    grid-area: back;
+}
+.photo{
+    width: 640px;
+    height: 480px;
+    background-color: #FEF3C7;
+    background-image: url(../img/cheeseburger.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 180px;
+    grid-area: photo;
+}
+
+.info {
+    grid-area: info;
+}
+.info h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+.info .price {
+    font-size: 28px;
+    margin: 0 0 16px;
+}
+.info .description {
+    font-size: 18px;
+    margin: 0 0 32px;
+}
+
+.beef {
+    color: #92400E;
+    font-weight: 700;
+}
+.cheese {
+    color: #CA8A04;
+    font-weight: 700;
+}
+
+.bacon {
+    color: #B5442A;
+    font-weight: 700;
+}
+.chicken {
+    color: #D97706;
+    font-weight: 700;
+}
+.avocado {
+    color: #4D7C0F;
+    font-weight: 700;
+}
+.tomato {
+    color: #DC2626;
+    font-weight: 700;
+}
+
+.button {
+    display: block;
+    width: 288px;
+    padding: 12px 16px;
+    background-color: #7C3AED;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.photo.detail2 {
+    background-color: #FEE2E2;
+    background-image: url(../img/double_beef.png);
+}
+.photo.detail3 {
+    background-color: #FCE7F3;
+    background-image: url(../img/bacon.png);
+}
+.photo.detail4 {
+    background-color: #E0F2Fe;
+    background-image: url(../img/chicken.png);
+}
+.photo.detail5 {
+    background-color: #ECFDF5;
+    background-image: url(../img/avocado.png);
+}
+
+
+/*주문완료 화면*/
+.done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.check {
+    width: 160px;
+    height: 160px;
+    margin: 0 0 24px;
+    background-color: #DCFCE7;
+    color: #16A34A;
+    font-size: 80px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.done h2 {
+    font-size: 40px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+.done .description {
+    font-size: 18px;
+    margin: 0 0 8px;
+}
+.done .button {
+    margin: 32px 0 0;
+}
