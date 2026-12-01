@@ -28,8 +28,8 @@ const CartPage = ({ cart, onClear }) => {
 
   return (
     <section>
-      <h2>장바구니</h2>
-      <p className="description">담은 메뉴를 확인하고 주문하세요</p>
+      <h2 className="page-title">장바구니</h2>
+      <p className="desc">담은 메뉴를 확인하고 주문하세요</p>
       <div className="cart-layout">
         <ul className="cart-list">
           {cart.map((item) => (
