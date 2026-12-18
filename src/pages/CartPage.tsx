@@ -1,9 +1,14 @@
 import { Link, useNavigate } from 'react-router'
 import type { CartItem } from '../types'
 
-type CartPageProps = { cart: CartItem[]; onClear: () => void }
+type CartPageProps = {
+  cart: CartItem[]
+  onChangeCount: (id: number, delta: 1 | -1) => void
+  onRemove: (id: number) => void
+  onClear: () => void
+}
 
-const CartPage = ({ cart, onClear }: CartPageProps) => {
+const CartPage = ({ cart, onChangeCount, onRemove, onClear }: CartPageProps) => {
   const navigate = useNavigate()
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0)
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.count, 0)
@@ -42,9 +47,15 @@ const CartPage = ({ cart, onClear }: CartPageProps) => {
               ></p>
               <div className="info">
                 <h3 className="name">{item.name}</h3>
-                <p className="option">{item.price.toLocaleString()}원 × {item.count}개</p>
+                <p className="option">{item.price.toLocaleString()}원</p>
+                <div className="qty small">
+                  <button onClick={() => onChangeCount(item.id, -1)}>-</button>
+                  <span>{item.count}</span>
+                  <button onClick={() => onChangeCount(item.id, 1)}>+</button>
+                </div>
               </div>
               <p className="item-price">{(item.price * item.count).toLocaleString()}원</p>
+              <button className="remove-btn" aria-label="빼기" onClick={() => onRemove(item.id)}>X</button>
             </li>
           ))}
         </ul>

@@ -189,6 +189,22 @@
   }
   span { min-width: 24px; font-size: 18px; text-align: center; }
 }
+.qty.small {
+  gap: 8px;
+  margin-top: 6px;
+
+  button { width: 28px; height: 28px; font-size: 15px; }
+  span { min-width: 18px; font-size: 15px; }
+}
+.remove-btn {
+  border: none;
+  background: none;
+  color: var(--color-muted);
+  font-size: 16px;
+  cursor: pointer;
+
+  &:hover { color: var(--color-primary); }
+}
 
 .cart-layout { display: flex; flex-direction: column; gap: 16px; }
 .cart-list { display: flex; flex-direction: column; gap: 10px; }
