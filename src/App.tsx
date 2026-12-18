@@ -7,11 +7,12 @@ import DetailPage from './pages/DetailPage'
 import CartPage from './pages/CartPage'
 import DonePage from './pages/DonePage'
 import NotFound from './pages/NotFound'
+import type { Burger, CartItem } from './types'
 
 function App() {
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState<CartItem[]>([])
 
-  const addToCart = (burger, count) => {
+  const addToCart = (burger: Burger, count: number) => {
     const found = cart.find((item) => item.id === burger.id)
     if (found) {
       setCart(

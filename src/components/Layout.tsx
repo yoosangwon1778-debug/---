@@ -1,8 +1,9 @@
-import React from 'react'
 import { Outlet } from 'react-router'
 import Header from './Header'
 
-const Layout = ({ cartCount }) => {
+type LayoutProps = { cartCount: number }
+
+const Layout = ({ cartCount }: LayoutProps) => {
   return (
     <div>
       <Header cartCount={cartCount} />

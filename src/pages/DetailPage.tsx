@@ -1,8 +1,11 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import { burgers } from '../data/burgers'
+import type { Burger } from '../types'
 
-const DetailPage = ({ onAdd }) => {
+type DetailPageProps = { onAdd: (burger: Burger, count: number) => void }
+
+const DetailPage = ({ onAdd }: DetailPageProps) => {
   const { id } = useParams()
   const [count, setCount] = useState(1)
   const navigate = useNavigate()
