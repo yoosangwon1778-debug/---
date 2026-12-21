@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router'
 import { burgers } from '../data/burgers'
-import type { Burger } from '../types'
+import { useCart } from '../contexts/CartContext'
 
-type DetailPageProps = { onAdd: (burger: Burger, count: number) => void }
-
-const DetailPage = ({ onAdd }: DetailPageProps) => {
+const DetailPage = () => {
+  const { addToCart } = useCart()
   const { id } = useParams()
   const [count, setCount] = useState(1)
   const navigate = useNavigate()
@@ -21,7 +20,7 @@ const DetailPage = ({ onAdd }: DetailPageProps) => {
   }
 
   const handleAdd = () => {
-    onAdd(burger, count)
+    addToCart(burger, count)
     navigate('/cart')
   }
   return (
